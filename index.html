@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>姐姐生日快乐</title>
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:sans-serif;
+  background:linear-gradient(#1e1b3a,#0b0a1a);
+  color:#fff;
+}
+
+/* 星星背景 */
+.star{
+  position:absolute;
+  color:white;
+  animation:twinkle 2s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.3}
+  50%{opacity:1}
+}
+
+/* 卡片 */
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+
+h1{
+  font-size:32px;
+  margin-bottom:10px;
+  animation:fadeIn 2s ease;
+}
+
+p{
+  opacity:0.8;
+  animation:fadeIn 3s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+/* 气球 */
+.balloon{
+  position:absolute;
+  width:50px;
+  height:65px;
+  border-radius:50%;
+  animation:float 6s infinite ease-in-out;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-30px)}
+}
+
+/* 烟花 */
+.spark{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:yellow;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff9ab5;
+  color:white;
+  font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<!-- 背景星星 -->
+<script>
+for(let i=0;i<40;i++){
+  let s=document.createElement('div');
+  s.className='star';
+  s.innerText='✦';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*2+'s';
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- 气球 -->
+<script>
+const colors=['#ff8fab','#ffd166','#90dbf4','#cdb4db'];
+for(let i=0;i<6;i++){
+  let b=document.createElement('div');
+  b.className='balloon';
+  b.style.background=colors[i%colors.length];
+  b.style.left=Math.random()*100+'%';
+  b.style.top=(60+Math.random()*20)+'%';
+  b.style.animationDelay=Math.random()*3+'s';
+  document.body.appendChild(b);
+}
+</script>
+
+<div class="card">
+  <h1>姐姐，生日快乐 🎂</h1>
+  <p>愿你温柔、快乐、被世界认真爱着 ✨</p>
+  <button onclick="playMusic()">🎵 播放音乐</button>
+</div>
+
+<audio id="bgm" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b79d9.mp3?filename=soft-piano-ambient-11084.mp3">
+</audio>
+
+<script>
+function playMusic(){
+  document.getElementById('bgm').play();
+}
+
+/* 点击烟花 */
+document.addEventListener('click',function(e){
+  for(let i=0;i<20;i++){
+    let s=document.createElement('div');
+    s.className='spark';
+    let x=(Math.random()-0.5)*200+'px';
+    let y=(Math.random()-0.5)*200+'px';
+    s.style.setProperty('--x',x);
+    s.style.setProperty('--y',y);
+    s.style.left=e.clientX+'px';
+    s.style.top=e.clientY+'px';
+    s.style.background=`hsl(${Math.random()*360},80%,70%)`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+});
+</script>
+
+</body>
+</html>
